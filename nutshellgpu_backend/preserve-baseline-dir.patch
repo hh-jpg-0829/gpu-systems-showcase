@@ -1,0 +1,13 @@
+diff --git a/flow/collect_metrics.sh b/flow/collect_metrics.sh
+--- a/flow/collect_metrics.sh
++++ b/flow/collect_metrics.sh
+@@ -17,3 +17,9 @@
++# run_all.sh may place a run in an isolated BASELINE_DIR.  Reapply its
++# external override after sourcing frozen defaults, just as run_all.sh does.
++if [ -n "${BASELINE_DIR_EXT:-}" ]; then
++    BASELINE_DIR="$BASELINE_DIR_EXT"
++fi
++
+ B="$BASELINE_DIR"
+ LOG="$B/logs"; RPT="$B/rpt"; MET="$B/metrics"
+ CSV="$B/baseline_result.csv"

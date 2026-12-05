@@ -1,0 +1,7 @@
+/cuda_mnist/build/
+/data/
+/NutShellGPUbackend/
+raw_timings.csv
+*.gds
+*.def
+*.odb
