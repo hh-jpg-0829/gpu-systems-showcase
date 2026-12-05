@@ -1,8 +1,8 @@
-# GPU 架构与编程课程作业
+# GPU 推理优化与芯片后端设计
 
-两个实验分别使用手写 CUDA 实现 MNIST 推理，以及使用 OpenROAD 完成 NutShellGPU 芯片后端设计。实验均在配备 NVIDIA H20 的平台上验证。
+本项目用手写 CUDA 优化 MNIST 推理，并基于 NutShellGPU 开源设计完成从 RTL 到 GDS 的芯片后端流程。两项实验均在配备 NVIDIA H20 的平台上验证。
 
-## 作业一 · 手写 CUDA CNN 推理（NVIDIA H20）
+## 手写 CUDA CNN 推理优化（NVIDIA H20）
 
 | 版本 | MNIST 官方测试集准确率 | H20 延迟（ms/万张） | 相对 8×16 基线 |
 | --- | ---: | --- | ---: |
@@ -16,14 +16,14 @@ V7 比 V8 的文件映射版本多判对 **174 张**，每万张多用 **0.10 ms
 
 优化从压缩网络通道、减少中间特征图访存开始。V8 进一步使用位打包输入、首层卷积查表和 INT8 DP4A 分类器，并把输入分为 4 块，通过双 CUDA stream 异步重叠传输与计算。V8 的 `mmap` 路径每次实际消费的原始输入从完整读取的 **7.84 MB** 降到 **5.76 MB**（约少 **27%**），打包后送往 GPU 的输入为 **0.72 MB**。`pread` 路径每次完整读取原始文件后再打包。
 
-![CUDA CNN 推理精度与延迟演进](hw1-cuda-pareto.png)
+![CUDA CNN 推理精度与延迟演进](cuda-inference-pareto.png)
 
-## 作业二 · NutShellGPU 芯片后端设计（OpenROAD + sky130A）
+## NutShellGPU 芯片后端设计（OpenROAD + sky130A）
 
-流程从 RTL 综合跑到布局布线，并导出带模块标注的 GDS。学生设计共有 **24,275 个综合单元**，详细布线结束时剩余违规 **0**。H20 平台上 CPU 端 EDA 流程的各成功阶段合计 **9,723 秒**，其中详细布线占 **97.94%**。总耗时包含断点恢复前后成功完成的阶段。学生配置跳过了最终 DRC/LVS，20 ns 时序目标未达到。
+流程从 RTL 综合跑到布局布线，并导出带模块标注的 GDS。本次综合得到 **24,275 个单元**，详细布线结束时剩余违规 **0**。H20 平台上 CPU 端 EDA 流程的各成功阶段合计 **9,723 秒**，其中详细布线占 **97.94%**。总耗时包含断点恢复前后成功完成的阶段。本次配置跳过了最终 DRC/LVS，20 ns 时序目标未达到。
 
 下图由 KLayout 从实验生成的 GDS 导出。标注显示 `nsm` 核心、`scoreboard`、`simt_stack` 和顶层胶合逻辑的实例范围。
 
-![NutShellGPU 完整 GDS 版图](hw2-gds-layout.png)
+![NutShellGPU 完整 GDS 版图](nutshellgpu-gds-layout.png)
 
-说明：遵循课程学术规范，本仓库仅公开实测结果与版图展示，核心 CUDA 内核与 EDA 脚本保留离线备查，技术细节可于面试现场讲解。
+本仓库展示实测结果和版图，核心 CUDA 内核与 EDA 脚本留存备查。
