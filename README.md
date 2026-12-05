@@ -26,4 +26,4 @@ V7 比 V8 的文件映射版本多判对 **174 张**，每万张多用 **0.10 ms
 
 ![NutShellGPU 完整 GDS 版图](nutshellgpu-gds-layout.png)
 
-本仓库展示实测结果和版图，核心 CUDA 内核与 EDA 脚本留存备查。
+核心 CUDA 内核与 EDA 脚本保留离线备查，技术细节可于面试现场讲解。
